@@ -649,7 +649,7 @@ FEBModel >> step [
 	"A new day forgets yesterday's shopping trips, so that only today's are shown. Stockouts are counted once households have shopped, before outlets restock"
 
 	<control>
-	(self entitiesOfClass: FEBTripLeg) copy do: [ :each | each delete ].
+	(self entitiesOfClass: FEBTripLeg) do: [ :each | each die ].
 	(self shuffled: self @@ FEBHousehold) do: #step.
 	outletStockouts := self countStockouts.
 	(self shuffled: self @@ FEBOutlet) do: #step

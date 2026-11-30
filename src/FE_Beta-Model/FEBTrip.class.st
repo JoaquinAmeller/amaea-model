@@ -4,7 +4,7 @@ I am the shopping trip of a household today: the network of the legs it walked f
 ## Responsibility:
 
 - I group the legs of one household, so that its trip can be found, followed and shown as one path.
-- I last for the whole simulation, while my legs change every day: the model deletes them at the start of a step, which takes them out of me.
+- I last for the whole simulation, while my legs change every day: the model kills them at the start of a step, which takes them out of me.
 - I remember whether I am highlighted. My default aspect draws every trip in orange and the highlighted one in red; `aspectHousehold:` gives each household its own color. In both, a highlighted trip hides the others.
 
 ## Collaborators:

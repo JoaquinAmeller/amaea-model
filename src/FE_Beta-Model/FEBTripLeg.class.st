@@ -5,12 +5,12 @@ I am one leg of the shopping trip that a household made today: the walk from its
 
 - I go from the household or an outlet to the outlet visited next, and belong to the trip of that household, a `FEBTrip`.
 - I am never drawn on my own: my trip draws the path along its legs.
-- I last one day: the model deletes all legs at the start of each step.
+- I last one day: all legs die at the start of each step.
 
 ## Collaborators:
 
 - `FEBSimpleShoppingStrategy` creates me each time a household walks to an outlet, and adds me to its trip.
-- `FEBModel` deletes the legs of yesterday at the start of a step.
+- `FEBModel` kills the legs of yesterday at the start of a step.
 
 ## Public API and Key Messages
 
