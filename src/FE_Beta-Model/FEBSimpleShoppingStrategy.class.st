@@ -81,7 +81,7 @@ FEBSimpleShoppingStrategy >> shopFor: aHousehold using: aShoppingList [
 	"Walk from home to the closest outlet not visited yet, again and again, while there is something to buy and time to get there. Each walk is a leg of the trip, from home or the previous outlet to the next one"
 
 	| outlet currentCell previousStop timeToTravel unvisitedOutlets |
-	unvisitedOutlets := aHousehold outlets copy.
+	unvisitedOutlets := (OrderedCollection withAll: aHousehold outlets).
 	currentCell := aHousehold cell.
 	previousStop := aHousehold.
 

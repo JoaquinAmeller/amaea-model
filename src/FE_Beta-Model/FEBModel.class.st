@@ -650,9 +650,9 @@ FEBModel >> step [
 
 	<control>
 	(self entitiesOfClass: FEBTripLeg) do: [ :each | each die ].
-	(self shuffled: self @@ FEBHousehold) do: #step.
+	(self @@? FEBHousehold) do: #step.
 	outletStockouts := self countStockouts.
-	(self shuffled: self @@ FEBOutlet) do: #step
+	(self @@? FEBOutlet) do: #step
 ]
 
 { #category : 'probes' }
