@@ -649,10 +649,10 @@ FEBModel >> step [
 	"A new day forgets yesterday's shopping trips, so that only today's are shown. Stockouts are counted once households have shopped, before outlets restock"
 
 	<control>
-	(self entitiesOfClass: FEBTripLeg) do: [ :each | each die ].
-	(self @@? FEBHousehold) do: #step.
+	self askAll: FEBTripLeg toDo: #die.
+	self askAll: FEBHousehold toDo: #step.
 	outletStockouts := self countStockouts.
-	(self @@? FEBOutlet) do: #step
+	self askAll: FEBOutlet toDo: #step
 ]
 
 { #category : 'probes' }
