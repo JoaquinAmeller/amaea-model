@@ -8,23 +8,28 @@ Developing an ABM model to analyze food environments
 
 ## How to install it
 
-To install this model into a fresh Pharo image open the Playground (Ctrl+OP) and execute the following Metacello script (select it and press Do-it all button or Ctrl+D). If you already have Cormas installed, then simly execute the second half of the script.
+1. [Install Cormas](https://cormas.org/download).
+2. In Cormas, open **Cormas > Models**, then choose **Load > From Git…**.
+3. Paste this into **URL**, then press **Install**:
 
-```st
-"Install Cormas"
-Metacello new
-    repository: 'github://cormas/cormas:dev';
-    baseline: 'Cormas';
-    load.
+   ```
+   https://github.com/JoaquinAmeller/amaea-model:v1.0.0
+   ```
 
-"Install this model"
-Metacello new
-    baseline: 'AmaeaModel';
-    repository: 'github://JoaquinAmeller/amaea-model:main';
-    load
+Or execute this in a Playground (select it and press Ctrl+D, or Cmd+D on Mac):
+
+```smalltalk
+CMWorkspace currentOrChoose
+    installModelFrom: 'https://github.com/JoaquinAmeller/amaea-model:v1.0.0'
 ```
-Or if you want to load a specific version:
-```st
+
+This installs AmaeaModel v1.0.0, which is read-only. To change the model, install its latest code: use the same URL without `:v1.0.0`.
+
+### Version v0.1.0
+
+This version was made before Cormas workspaces. Load it with Cormas v0.98, in a fresh Pharo image, by executing this in a Playground:
+
+```smalltalk
 "Install Cormas"
 Metacello new
     repository: 'github://cormas/cormas:v0.98';
